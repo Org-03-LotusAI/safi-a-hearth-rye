@@ -1,0 +1,34 @@
+
+name: SAFI SPA Verification Pipeline
+
+on:
+  push:
+    branches:
+      - develop
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trigger-windmill:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Windmill Workflow
+        env:
+          WINDMILL_URL: ${{ secrets.WINDMILL_TRIGGER_URL }}
+          WINDMILL_TOKEN: ${{ secrets.WINDMILL_TOKEN }}
+          REPOSITORY: https://github.com/${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+
+        run: |
+          curl --fail-with-body \
+            --request POST "$WINDMILL_URL" \
+            --header "Authorization: Bearer $WINDMILL_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data "$(jq -n \
+              --arg repository "$REPOSITORY" \
+              --arg commit_sha "$COMMIT_SHA" \
+              '{repository: $repository, commit_sha: $commit_sha}')"
