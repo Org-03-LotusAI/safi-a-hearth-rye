@@ -1,6 +1,6 @@
 # A Hearth & Rye
 
-Standalone React SPA. Site content lives in `examples/site.json`.
+Standalone React SPA. Site content  lives in `examples/site.json`.
 
 ## Run locally
 
