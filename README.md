@@ -6,6 +6,7 @@ Standalone React SPA. Site content lives in `examples/site.json`.
 
 ```bash
 npm install
+
 npm run dev
 ```
 
